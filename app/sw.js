@@ -10,6 +10,7 @@ var COQUILLE = [
   "js/coeur/dialogue.js",
   "js/coeur/regles.js",
   "js/coeur/correcteur.js",
+  "js/coeur/prononciation.js",
   "js/coeur/validation-scenario.js",
   "js/ui/app.js",
   "js/ui/voix.js",

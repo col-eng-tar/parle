@@ -34,7 +34,13 @@
     voix = racine.Parle.Voix.creer(racine, { vitesse: vitesseChoisie() });
     var dialogue = racine.Parle.Dialogue.creer(sc);
     var memoire = []; // corrections de la séance, pour le bilan
-    dernier = { scenario: sc, dialogue: dialogue, corrections: function () { return memoire.slice(); } };
+    var aRetravailler = []; // mots mal reconnus à l'exercice « Répéter », sans doublons
+    dernier = {
+      scenario: sc,
+      dialogue: dialogue,
+      corrections: function () { return memoire.slice(); },
+      motsARetravailler: function () { return aRetravailler.slice(); }
+    };
     doc.getElementById("conv-titre").textContent = sc.icone + " " + sc.titre;
 
     var fil = el("div", "fil");
@@ -75,7 +81,7 @@
       if (envoyer) envoyer.disabled = !actif;
     }
 
-    function bulle(qui, texte) {
+    function bulle(qui, texte, modele) {
       var b = el("div", "bulle bulle-" + qui);
       b.appendChild(el("span", "bulle-texte", texte));
       if (qui === "tuteur") {
@@ -84,9 +90,84 @@
         r.setAttribute("aria-label", "Réécouter le tuteur");
         r.addEventListener("click", function () { lire(texte); });
         b.appendChild(r);
+        if (modele) ajouterRepetition(b, modele);
       }
       fil.appendChild(b);
       if (b.scrollIntoView) b.scrollIntoView({ block: "nearest" });
+    }
+
+    // Exercice « Répète après moi » : n'avance pas le dialogue et n'est pas une réplique.
+    var repetition = false;
+    function ajouterRepetition(parent, phrase) {
+      if (!voix.disponible().ecoute) return;
+      var Pron = racine.Parle.Prononciation;
+      var bouton = el("button", "repeter-bouton", "🔁 Répéter");
+      bouton.type = "button";
+      var panneau = el("div", "repeter-panneau");
+      panneau.hidden = true;
+      parent.appendChild(bouton);
+      parent.appendChild(panneau);
+
+      function lentement(texte) {
+        var normale = voix.vitesse();
+        voix.definirVitesse(0.8 * vitesseChoisie());
+        return voix.dire(texte).then(function () { voix.definirVitesse(normale); });
+      }
+
+      function montrer(r) {
+        panneau.textContent = "";
+        var p = el("p", "repeter-phrase");
+        r.mots.forEach(function (w, i) {
+          if (i) p.appendChild(doc.createTextNode(" "));
+          var m = el("button", "repeter-mot" + (w.ok ? "" : " mal"), w.mot);
+          m.type = "button";
+          if (!w.ok) {
+            m.setAttribute("aria-label", "Écouter le mot « " + w.mot + " »");
+            m.addEventListener("click", function () { lentement(w.mot); });
+          } else {
+            m.disabled = true;
+          }
+          p.appendChild(m);
+        });
+        panneau.appendChild(p);
+        panneau.appendChild(el("p", "repeter-score", r.score + " % — " + Pron.message(r.score)));
+        panneau.appendChild(el("p", "repeter-note",
+          "Basé sur ce que la reconnaissance vocale a compris, pas sur une analyse de l'accent."));
+      }
+
+      function fin() {
+        repetition = false;
+        bouton.disabled = false;
+        occupe = false;
+        if (ma === session && !termine) activerSaisie(true);
+      }
+
+      bouton.addEventListener("click", function () {
+        if (repetition || occupe || termine) return;
+        repetition = true;
+        occupe = true;
+        bouton.disabled = true;
+        activerSaisie(false);
+        panneau.hidden = false;
+        panneau.textContent = "Écoute la phrase…";
+        lentement(phrase).then(function () {
+          if (ma !== session) return null;
+          panneau.textContent = "À toi ! Répète la phrase…";
+          return voix.ecouter().then(function (res) {
+            if (ma !== session) return;
+            var r = Pron.comparer(phrase, res.texte);
+            r.manquants.forEach(function (mot) {
+              var vu = aRetravailler.some(function (x) { return x.toLowerCase() === mot.toLowerCase(); });
+              if (!vu) aRetravailler.push(mot);
+            });
+            montrer(r);
+          });
+        }).then(function () { if (ma === session) fin(); }, function (e) {
+          if (ma !== session) return;
+          panneau.textContent = (e && e.message) || "Problème de reconnaissance vocale.";
+          fin();
+        });
+      });
     }
 
     // Lit à voix haute ; le micro et le champ sont désactivés pendant ce temps.
@@ -95,7 +176,7 @@
       activerSaisie(false);
       var delai = new Promise(function (resolve) { setTimeout(resolve, 4000 + 90 * texte.length); });
       return Promise.race([voix.dire(texte), delai]).then(function () {
-        if (ma !== session) return;
+        if (ma !== session || repetition) return;
         occupe = false;
         if (!termine) activerSaisie(true);
       });
@@ -123,6 +204,7 @@
       ligne.appendChild(el("strong", "", c.corrige));
       carte.appendChild(ligne);
       carte.appendChild(el("p", "correction-expl", c.explication));
+      ajouterRepetition(carte, c.corrige);
       fil.appendChild(carte);
     }
 
@@ -137,7 +219,7 @@
       var r;
       try { r = dialogue.repondre(texte); } catch (e) { console.error(e); return; }
       var dit = r.reaction + " " + r.tuteur;
-      bulle("tuteur", dit);
+      bulle("tuteur", dit, r.fini ? null : dialogue.etapeCourante().modele);
       montrerEtape();
       if (r.fini) terminer();
       lire(dit);
@@ -158,7 +240,7 @@
     });
 
     var debut = dialogue.demarrer();
-    bulle("tuteur", debut.tuteur);
+    bulle("tuteur", debut.tuteur, dialogue.etapeCourante().fini ? null : dialogue.etapeCourante().modele);
     if (dialogue.etapeCourante().fini) terminer();
     lire(debut.tuteur);
   }
