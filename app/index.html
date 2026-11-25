@@ -30,6 +30,14 @@
 
     <section id="ecran-reglages" class="ecran" hidden>
       <h2>Réglages</h2>
+      <div class="bloc">
+        <h3>Tester ma voix</h3>
+        <label for="reglage-vitesse">Vitesse du tuteur : <output id="reglage-vitesse-valeur">0.9</output></label>
+        <input type="range" id="reglage-vitesse" min="0.6" max="1.2" step="0.1" value="0.9">
+        <button type="button" id="reglage-ecouter">🔊 Écouter le tuteur</button>
+        <div id="reglage-saisie"></div>
+        <p id="reglage-compris" role="status"></p>
+      </div>
     </section>
   </main>
 
@@ -39,6 +47,9 @@
   </nav>
 
   <script src="js/coeur/stockage.js"></script>
+  <script src="js/ui/voix.js"></script>
+  <script src="js/ui/saisie.js"></script>
+  <script src="js/ui/reglages.js"></script>
   <script src="js/ui/app.js"></script>
 </body>
 </html>
