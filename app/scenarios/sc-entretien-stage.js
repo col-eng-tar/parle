@@ -18,7 +18,7 @@
           aide: "Présente-toi : « My name is … and I'm … years old. »",
           modele: "My name is Colin and I'm twenty years old.",
           attentes: [
-            { motsCles: ["my name is", "i'm", "i am", "call me", "nice to meet you", "pleased to meet you"], reaction: "Nice to meet you.", suite: "e2" }
+            { motsCles: ["my name is", "call me", "nice to meet you", "pleased to meet you", "my name's", "name is", "i'm a student", "i am a student", "i'm studying", "i am studying", "i study", "years old"], reaction: "Nice to meet you.", suite: "e2" }
           ],
           sinon: "Sorry, could you introduce yourself? Try: My name is ..."
         },
@@ -64,7 +64,7 @@
           aide: "Dis une qualité : « I'm curious and I learn quickly. »",
           modele: "I'm curious and I learn quickly.",
           attentes: [
-            { motsCles: ["i'm", "i am", "hard-working", "hardworking", "hard working", "curious", "organized", "organised", "patient", "reliable", "team player", "quick learner", "good at"], reaction: "That's a great quality in a team.", suite: "e6" }
+            { motsCles: ["hard-working", "hardworking", "hard working", "curious", "organized", "organised", "patient", "reliable", "team player", "quick learner", "i'm good at", "i am good at", "motivated", "serious", "creative", "rigorous", "autonomous", "independent", "punctual", "friendly", "careful", "my best quality", "my main quality", "i learn quickly", "i learn fast", "fast learner"], reaction: "That's a great quality in a team.", suite: "e6" }
           ],
           sinon: "Sorry, what is your best quality? Try: I'm ..."
         },
@@ -73,7 +73,7 @@
           aide: "Pose une question : « What will my daily tasks be? »",
           modele: "What will my daily tasks be?",
           attentes: [
-            { motsCles: ["what", "how", "when", "who", "can you", "could you", "will i", "would i", "is there", "are there", "do you"], reaction: "Good question! You would help our team to monitor and fix network problems.", suite: "e7" }
+            { motsCles: ["what will", "what would", "what is", "what's", "what are", "what does", "what kind", "how many", "how long", "how does", "how do", "when will", "when do", "when does", "who will", "who is", "who would", "can you tell", "could you tell", "can i", "could i", "will i", "would i", "is there", "are there", "do you have", "do you use", "do you offer", "do you work", "i'd like to know", "i would like to know"], reaction: "Good question! You would help our team to monitor and fix network problems.", suite: "e7" }
           ],
           sinon: "Sorry, do you have a question about the internship? Try: What will ..."
         },

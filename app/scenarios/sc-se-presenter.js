@@ -18,7 +18,7 @@
           aide: "Donne ton prénom : « My name is … »",
           modele: "My name is Colin.",
           attentes: [
-            { motsCles: ["my name is", "i'm", "i am", "call me", "name's"], reaction: "Nice to meet you!", suite: "e2" }
+            { motsCles: ["my name is", "call me", "name's", "my name's", "name is", "i'm called", "i am called", "people call me"], reaction: "Nice to meet you!", suite: "e2" }
           ],
           sinon: "Sorry, what is your name? Try: My name is ..."
         },
@@ -27,7 +27,7 @@
           aide: "Dis ton âge : « I'm twenty years old. »",
           modele: "I'm twenty years old.",
           attentes: [
-            { motsCles: ["years old", "year old", "i'm", "i am", "my age is"], reaction: "Oh, that's a good age!", suite: "e3" }
+            { motsCles: ["years old", "year old", "my age is", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60"], reaction: "Oh, that's a good age!", suite: "e3" }
           ],
           sinon: "Sorry, how old are you? Try: I'm ... years old."
         },
@@ -36,7 +36,7 @@
           aide: "Dis dans quelle ville tu habites : « I live in … »",
           modele: "I live in Lyon.",
           attentes: [
-            { motsCles: ["i live in", "i'm from", "i am from", "live in", "from"], reaction: "Lovely place!", suite: "e4" }
+            { motsCles: ["i live in", "i'm from", "i am from", "live in", "i come from", "i live near", "i live close to", "i'm living in", "i am living in"], reaction: "Lovely place!", suite: "e4" }
           ],
           sinon: "Sorry, which city? Try: I live in ..."
         },
@@ -46,7 +46,7 @@
           modele: "I'm a student.",
           attentes: [
             { motsCles: ["student", "study", "studying", "university", "college", "school"], reaction: "Great, studying is exciting!", suite: "e5a" },
-            { motsCles: ["work", "working", "job", "engineer", "technician", "employed"], reaction: "Interesting, work keeps you busy!", suite: "e5b" }
+            { motsCles: ["engineer", "technician", "employed", "i work", "i'm working", "i am working", "i have a job", "i've got a job"], reaction: "Interesting, work keeps you busy!", suite: "e5b" }
           ],
           sinon: "Sorry, are you a student, or do you work?"
         },

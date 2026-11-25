@@ -18,7 +18,7 @@
           aide: "Décris la panne : « My Wi-Fi is not working. »",
           modele: "My Wi-Fi is not working.",
           attentes: [
-            { motsCles: ["wifi", "wi-fi", "wi fi", "internet", "connection", "not working", "is down", "can't connect", "cannot connect", "no signal"], reaction: "I'm sorry to hear that.", suite: "e2" }
+            { motsCles: ["wifi", "wi-fi", "wi fi", "not working", "is down", "can't connect", "cannot connect", "no signal", "no internet", "internet is down", "internet doesn't work", "internet isn't working", "internet is not working", "internet problem", "problem with my internet", "connection is down", "no connection", "lost my connection", "lost the connection", "connection problem", "problem with my connection", "problem with the connection"], reaction: "I'm sorry to hear that.", suite: "e2" }
           ],
           sinon: "Sorry, could you tell me what the problem is? Try: My internet is not working."
         },
@@ -55,7 +55,7 @@
           aide: "Donne ton numéro client : « My customer number is … »",
           modele: "My customer number is four two seven nine.",
           attentes: [
-            { motsCles: ["number is", "my number", "customer number", "it's", "it is", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "zero"], reaction: "Thank you, I found your account.", suite: "e6" }
+            { motsCles: ["number is", "my number", "customer number", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "zero"], reaction: "Thank you, I found your account.", suite: "e6" }
           ],
           sinon: "Sorry, what is your customer number? Try: My customer number is ..."
         },
@@ -64,7 +64,7 @@
           aide: "Donne ton numéro client : « My customer number is … »",
           modele: "My customer number is four two seven nine.",
           attentes: [
-            { motsCles: ["number is", "my number", "customer number", "it's", "it is", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "zero"], reaction: "Thank you, I found your account. The box is still down on my side.", suite: "e6" }
+            { motsCles: ["number is", "my number", "customer number", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "zero"], reaction: "Thank you, I found your account. The box is still down on my side.", suite: "e6" }
           ],
           sinon: "Sorry, what is your customer number? Try: My customer number is ..."
         },
@@ -74,7 +74,7 @@
           modele: "Yes, Thursday morning works for me.",
           attentes: [
             { motsCles: ["can't", "cannot", "not work", "doesn't work", "does not work", "another day", "different", "afternoon", "no"], reaction: "That's all right.", suite: "e6b" },
-            { motsCles: ["yes", "works for me", "that works", "fine", "perfect", "okay", "ok", "sure", "good"], reaction: "Perfect, I'll book it.", suite: "e7" }
+            { motsCles: ["yes", "works for me", "that works", "fine", "perfect", "okay", "ok", "sure", "good", "thursday works", "thursday morning works", "thursday is fine", "thursday is good", "thursday is perfect", "thursday's fine", "thursday's good"], reaction: "Perfect, I'll book it.", suite: "e7" }
           ],
           sinon: "Sorry, would Thursday morning work for you?"
         },
@@ -92,9 +92,9 @@
           aide: "Remercie et dis que c'est tout : « No, that's all. Thank you. »",
           modele: "No, that's all. Thank you.",
           attentes: [
-            { motsCles: ["no", "that's all", "that's it", "nothing", "thank you", "thanks", "yes"], reaction: "You're welcome.", suite: "e8" }
+            { motsCles: ["no", "that's all", "that's it", "nothing", "no thanks", "no thank you", "nothing else", "that's everything", "all good", "i'm good", "bye", "goodbye"], reaction: "You're welcome.", suite: "e8" }
           ],
-          sinon: "Sorry, do you need anything else?"
+          sinon: "Sorry, do you need anything else? Try: No, that's all, thank you."
         },
         e8: { tuteur: "Thank you for calling Northbridge Broadband. Goodbye!", fin: true }
       }

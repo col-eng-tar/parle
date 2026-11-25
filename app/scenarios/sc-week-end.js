@@ -18,8 +18,8 @@
           aide: "Raconte au passé : « I went to the beach and I saw some friends. »",
           modele: "I went to the beach and I saw some friends.",
           attentes: [
-            { motsCles: ["went", "visited", "saw", "met", "had", "travelled", "traveled", "trip", "hiked", "drove"], reaction: "Oh nice, you got out of the house!", suite: "e2a" },
-            { motsCles: ["stayed", "watched", "played", "had", "relaxed", "cooked", "slept", "rested", "at home"], reaction: "Sounds like a relaxing weekend!", suite: "e2b" }
+            { motsCles: ["went", "visited", "saw", "met", "travelled", "traveled", "trip", "hiked", "drove", "hung out", "went out", "beach", "park", "cinema", "restaurant", "party", "concert"], reaction: "Oh nice, you got out of the house!", suite: "e2a" },
+            { motsCles: ["stayed", "watched", "played", "relaxed", "cooked", "slept", "rested", "at home", "had a nap", "had a rest", "had a lazy", "had a quiet", "spent time", "took it easy", "chilled"], reaction: "Sounds like a relaxing weekend!", suite: "e2b" }
           ],
           sinon: "Sorry, I didn't catch that. What did you do last weekend? Try: I went ..."
         },
@@ -46,7 +46,7 @@
           aide: "Donne ton avis au passé : « It was great, I really enjoyed it. »",
           modele: "It was great, I really enjoyed it.",
           attentes: [
-            { motsCles: ["enjoyed", "loved", "liked", "it was", "was great", "amazing", "fun", "boring", "tiring", "relaxing", "awesome", "wonderful"], reaction: "I'm glad to hear that.", suite: "e3b" }
+            { motsCles: ["enjoyed", "loved", "liked", "it was", "was great", "amazing", "fun", "boring", "tiring", "relaxing", "awesome", "wonderful", "had a good time", "had a great time", "had fun", "good time", "great time", "it was nice", "really nice"], reaction: "I'm glad to hear that.", suite: "e3b" }
           ],
           sinon: "Sorry, what did you think? Try: It was ..."
         },
@@ -55,7 +55,7 @@
           aide: "Décris le meilleur moment au passé : « The best part was when we ate together. »",
           modele: "The best part was when we ate together.",
           attentes: [
-            { motsCles: ["the best part was", "best part", "the best moment", "i liked", "i loved", "i enjoyed", "when we", "when i"], reaction: "That sounds like a lovely moment.", suite: "e3c" }
+            { motsCles: ["the best part was", "best part", "the best moment", "when we", "i loved the", "i enjoyed the", "my favourite part", "my favorite part", "the best thing", "the highlight"], reaction: "That sounds like a lovely moment.", suite: "e3c" }
           ],
           sinon: "Sorry, what was the best part? Try: The best part was ..."
         },
@@ -82,9 +82,9 @@
           aide: "Accepte ou refuse poliment : « Sure, that sounds good. » ou « Sorry, I'm busy. »",
           modele: "Sure, that sounds good.",
           attentes: [
-            { motsCles: ["yes", "sure", "love to", "why not", "sounds good", "that would be", "of course", "i'd love", "no sorry", "i can't", "busy", "maybe"], reaction: "Great, let's talk about it later.", suite: "e6" }
+            { motsCles: ["yes", "sure", "love to", "why not", "sounds good", "that would be", "of course", "i'd love", "i can't", "busy", "maybe next week", "maybe another time", "maybe later", "another time", "i'm busy", "i'm not free", "i have plans", "sorry i can't", "no thanks", "no thank you"], reaction: "Great, let's talk about it later.", suite: "e6" }
           ],
-          sinon: "Sorry, would you like to meet up, yes or no?"
+          sinon: "Sorry, would you like to meet up? Try: Sure! Or: Sorry, I'm busy."
         },
         e6: { tuteur: "Thanks for the chat. Have a great week!", fin: true }
       }
