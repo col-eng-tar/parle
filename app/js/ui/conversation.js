@@ -33,7 +33,8 @@
     arreterVoix();
     voix = racine.Parle.Voix.creer(racine, { vitesse: vitesseChoisie() });
     var dialogue = racine.Parle.Dialogue.creer(sc);
-    dernier = { scenario: sc, dialogue: dialogue };
+    var memoire = []; // corrections de la séance, pour le bilan
+    dernier = { scenario: sc, dialogue: dialogue, corrections: function () { return memoire.slice(); } };
     doc.getElementById("conv-titre").textContent = sc.icone + " " + sc.titre;
 
     var fil = el("div", "fil");
@@ -114,8 +115,25 @@
       zoneFin.hidden = false;
     }
 
+    function carteCorrection(c) {
+      var carte = el("div", "correction");
+      var ligne = el("p", "correction-ligne");
+      ligne.appendChild(el("del", "", c.original));
+      ligne.appendChild(doc.createTextNode(" → "));
+      ligne.appendChild(el("strong", "", c.corrige));
+      carte.appendChild(ligne);
+      carte.appendChild(el("p", "correction-expl", c.explication));
+      fil.appendChild(carte);
+    }
+
     function repondre(texte) {
       bulle("eleve", texte);
+      try {
+        racine.Parle.Correcteur.corriger(texte, racine.Parle.Regles).forEach(function (c) {
+          memoire.push(c);
+          carteCorrection(c);
+        });
+      } catch (e) { console.error(e); }
       var r;
       try { r = dialogue.repondre(texte); } catch (e) { console.error(e); return; }
       var dit = r.reaction + " " + r.tuteur;
@@ -157,7 +175,8 @@
       ["Répliques", s.repliques],
       ["Mots dits", s.mots],
       ["Réussites", s.reussites],
-      ["Échecs", s.echecs]
+      ["Échecs", s.echecs],
+      ["Corrections", dernier.corrections().length]
     ].forEach(function (p) {
       var li = el("li");
       li.appendChild(el("span", "", p[0] + " : "));

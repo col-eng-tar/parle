@@ -107,3 +107,15 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .saisie button:disabled, .saisie-texte input:disabled { opacity: .5; cursor: not-allowed; }
 .bilan-stats { list-style: none; padding: 0; display: grid; gap: .5rem; }
 .bilan-titre { font-weight: 600; }
+
+/* Cartes de correction (sous la bulle de l'élève) */
+.correction {
+  justify-self: end; max-width: 85%; padding: .5rem .8rem; border-radius: 12px;
+  background: #fff7ed; border: 1px solid #fb923c; color: #7c2d12; font-size: .9rem;
+}
+.correction-ligne { margin: 0; overflow-wrap: anywhere; }
+.correction-ligne del { opacity: .75; }
+.correction-expl { margin: .25rem 0 0; font-size: .85rem; }
+@media (prefers-color-scheme: dark) {
+  .correction { background: #431407; border-color: #c2410c; color: #fed7aa; }
+}

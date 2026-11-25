@@ -8,6 +8,8 @@ var COQUILLE = [
   "css/style.css",
   "js/coeur/stockage.js",
   "js/coeur/dialogue.js",
+  "js/coeur/regles.js",
+  "js/coeur/correcteur.js",
   "js/coeur/validation-scenario.js",
   "js/ui/app.js",
   "js/ui/voix.js",
