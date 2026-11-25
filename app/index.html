@@ -20,12 +20,14 @@
 
     <section id="ecran-conversation" class="ecran" hidden>
       <button type="button" class="retour" data-aller="accueil">← Retour</button>
-      <h2>Conversation</h2>
+      <h2 id="conv-titre">Conversation</h2>
+      <div id="conv-contenu"></div>
     </section>
 
     <section id="ecran-bilan" class="ecran" hidden>
       <button type="button" class="retour" data-aller="accueil">← Retour</button>
       <h2>Bilan</h2>
+      <div id="bilan-contenu"></div>
     </section>
 
     <section id="ecran-reglages" class="ecran" hidden>
@@ -47,9 +49,14 @@
   </nav>
 
   <script src="js/coeur/stockage.js"></script>
+  <script src="js/coeur/dialogue.js"></script>
+  <script src="js/coeur/validation-scenario.js"></script>
+  <script src="js/ui/app.js"></script>
   <script src="js/ui/voix.js"></script>
   <script src="js/ui/saisie.js"></script>
   <script src="js/ui/reglages.js"></script>
-  <script src="js/ui/app.js"></script>
+  <script src="js/ui/chargeur-scenarios.js"></script>
+  <script src="js/ui/accueil.js"></script>
+  <script src="js/ui/conversation.js"></script>
 </body>
 </html>

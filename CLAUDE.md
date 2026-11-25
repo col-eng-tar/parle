@@ -5,10 +5,10 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
 ## Carte du projet
 - `app/` : tout ce qui est publié (c'est la racine du site).
   - `index.html`, `manifest.webmanifest`, `sw.js` (service worker), `css/`, `icones/`.
-  - `js/coeur/` : la logique **pure**, testable sous Node. Pas de DOM, pas de `fetch` direct (on le passe en paramètre), pas de `localStorage` direct (on passe un objet de stockage).
+  - `js/coeur/` : la logique **pure** (dont `dialogue.js` = moteur de conversation, `validation-scenario.js` = validateur de scénarios), testable sous Node. Pas de DOM, pas de `fetch` direct (on le passe en paramètre), pas de `localStorage` direct (on passe un objet de stockage).
   - `js/ui/` : tout ce qui touche au navigateur (écrans, micro, synthèse vocale, chargement des scénarios).
   - `scenarios/` : les **données**. `index.js` = liste ordonnée des ids ; `sc-<nom>.js` = un scénario de conversation.
-- `tests/` : `run.js` lance tous les fichiers `tests/*.test.js` ; `fixtures/` = données de test (jamais chargées dans l'app).
+- `tests/` : `run.js` lance tous les fichiers `tests/*.test.js` ; `fixtures/` = données de test (jamais chargées dans l'app, sauf `?debug=1&fixture=1` avec `FIXTURES=1 node outils/serveur.js`) ; `valider-scenario.js` = validateur en ligne de commande.
 - `outils/` : scripts Node (serveur local, génération des icônes).
 - `.github/workflows/publier.yml` : lance les tests puis publie `app/` sur GitHub Pages à chaque push sur `main`.
 - `docs/` : formats et guides (`FORMAT-SCENARIO.md`, `INSTALLER-SUR-TELEPHONE.md`).
@@ -26,6 +26,8 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
 ## Commandes
 - Tests : `node tests/run.js` (code de sortie 0 seulement si tout passe).
 - Lancer l'app sur le PC : `node outils/serveur.js`, puis ouvrir http://localhost:8080 dans Chrome (le micro marche sur localhost).
+- Valider un scénario : `node tests/valider-scenario.js app/scenarios/sc-x.js` (format : `docs/FORMAT-SCENARIO.md`).
+- Essayer le scénario de test dans le navigateur : `FIXTURES=1 node outils/serveur.js` puis `http://localhost:8080/?clavier=1&debug=1&fixture=1`.
 - Sur le téléphone : voir `docs/INSTALLER-SUR-TELEPHONE.md` (publication automatique sur GitHub Pages).
 
 ## Zones

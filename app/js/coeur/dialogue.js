@@ -1,0 +1,115 @@
+// Moteur de dialogue hors-ligne : suit un script de scénario étape par étape.
+(function (racine) {
+  var ECHECS_MAX = 3;
+
+  function normaliser(texte) {
+    var t = String(texte == null ? "" : texte).toLowerCase();
+    t = t.replace(/[‘’‛ʼ`´]/g, "'");
+    t = t.replace(/[^\p{L}\p{N}'\s]/gu, " ");
+    t = t.replace(/(^|\s)'+/g, "$1").replace(/'+(?=\s|$)/g, "");
+    return t.replace(/\s+/g, " ").trim();
+  }
+
+  // Un mot-clé correspond s'il apparaît en mots entiers dans la réponse.
+  function contient(reponseNormalisee, motCle) {
+    var mk = normaliser(motCle);
+    if (!mk) return false;
+    return (" " + reponseNormalisee + " ").indexOf(" " + mk + " ") !== -1;
+  }
+
+  // Renvoie l'indice de la première attente déclenchée, ou -1.
+  function correspond(attentes, texte) {
+    var rep = normaliser(texte);
+    if (!Array.isArray(attentes)) return -1;
+    for (var i = 0; i < attentes.length; i++) {
+      var mots = attentes[i] && attentes[i].motsCles;
+      if (!Array.isArray(mots)) continue;
+      for (var j = 0; j < mots.length; j++) {
+        if (typeof mots[j] === "string" && contient(rep, mots[j])) return i;
+      }
+    }
+    return -1;
+  }
+
+  function creer(scenario) {
+    var etapes = scenario.script.etapes;
+    var courante = null;
+    var echecsEtape = 0;
+    var hist = [];
+    var st = { repliques: 0, mots: 0, reussites: 0, echecs: 0 };
+
+    function etape() { return etapes[courante]; }
+    function fini() { return courante !== null && !!etape().fin; }
+
+    function demarrer() {
+      if (courante === null) {
+        courante = scenario.script.debut;
+        echecsEtape = 0;
+        hist.push({ qui: "tuteur", texte: etape().tuteur, etape: courante });
+      }
+      var e = etape();
+      return { tuteur: e.tuteur, aide: e.aide, etape: courante };
+    }
+
+    function repondre(texte) {
+      if (courante === null) throw new Error("Dialogue non démarré : appeler demarrer() d'abord.");
+      if (fini()) throw new Error("La conversation est terminée.");
+      var avant = courante;
+      var e = etape();
+      var brut = String(texte == null ? "" : texte);
+      var reaction, reussi;
+
+      hist.push({ qui: "eleve", texte: brut, etape: avant });
+      st.repliques++;
+      st.mots += normaliser(brut).split(" ").filter(Boolean).length;
+
+      var i = correspond(e.attentes, brut);
+      if (i !== -1) {
+        reaction = e.attentes[i].reaction;
+        courante = e.attentes[i].suite;
+        echecsEtape = 0;
+        reussi = true;
+        st.reussites++;
+      } else {
+        st.echecs++;
+        reussi = false;
+        echecsEtape++;
+        if (echecsEtape >= ECHECS_MAX) {
+          reaction = "Let's move on. A good answer was: \"" + e.modele + "\"";
+          courante = e.attentes[0].suite;
+          echecsEtape = 0;
+        } else {
+          reaction = e.sinon;
+        }
+      }
+
+      var n = etape();
+      hist.push({ qui: "tuteur", texte: reaction + " " + n.tuteur, etape: courante });
+      return {
+        reaction: reaction,
+        tuteur: n.tuteur,
+        aide: n.aide,
+        etape: courante,
+        fini: !!n.fin,
+        reussi: reussi
+      };
+    }
+
+    return {
+      demarrer: demarrer,
+      repondre: repondre,
+      historique: function () { return hist.map(function (h) { return { qui: h.qui, texte: h.texte, etape: h.etape }; }); },
+      stats: function () { return { repliques: st.repliques, mots: st.mots, reussites: st.reussites, echecs: st.echecs }; },
+      etapeCourante: function () {
+        if (courante === null) return null;
+        var e = etape();
+        return { etape: courante, tuteur: e.tuteur, aide: e.aide, modele: e.modele, fini: !!e.fin };
+      }
+    };
+  }
+
+  var Dialogue = { ECHECS_MAX: ECHECS_MAX, normaliser: normaliser, correspond: correspond, creer: creer };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = Dialogue;
+  else { racine.Parle = racine.Parle || {}; racine.Parle.Dialogue = Dialogue; }
+})(typeof self !== "undefined" ? self : this);

@@ -1,14 +1,28 @@
-// Navigation entre les 4 écrans (par le hash) et enregistrement du service worker.
+// Navigation entre les 4 écrans (par le hash, ex. #conversation?sc=sc-test) et enregistrement du service worker.
+// Les autres modules s'abonnent avec Parle.App.surEcran(fn) : fn(nom, parametres) à chaque affichage.
 (function (racine) {
   var ECRANS = ["accueil", "conversation", "bilan", "reglages"];
   var actuel = "accueil";
+  var abonnes = [];
 
-  function nomDepuisHash() {
-    var nom = (racine.location.hash || "").replace(/^#/, "");
-    return ECRANS.indexOf(nom) !== -1 ? nom : "accueil";
+  function lireHash() {
+    var brut = (racine.location.hash || "").replace(/^#/, "");
+    var coupe = brut.indexOf("?");
+    var nom = coupe === -1 ? brut : brut.slice(0, coupe);
+    var params = {};
+    if (coupe !== -1) {
+      brut.slice(coupe + 1).split("&").forEach(function (paire) {
+        if (!paire) return;
+        var eq = paire.indexOf("=");
+        var cle = eq === -1 ? paire : paire.slice(0, eq);
+        var val = eq === -1 ? "" : paire.slice(eq + 1);
+        try { params[decodeURIComponent(cle)] = decodeURIComponent(val); } catch (e) { /* ignoré */ }
+      });
+    }
+    return { nom: ECRANS.indexOf(nom) !== -1 ? nom : "accueil", brut: nom, params: params };
   }
 
-  function afficher(nom) {
+  function afficher(nom, params) {
     actuel = nom;
     ECRANS.forEach(function (e) {
       var el = document.getElementById("ecran-" + e);
@@ -19,24 +33,36 @@
       if (boutons[i].getAttribute("data-aller") === nom) boutons[i].setAttribute("aria-current", "page");
       else boutons[i].removeAttribute("aria-current");
     }
+    abonnes.forEach(function (fn) {
+      try { fn(nom, params || {}); } catch (e) { console.error(e); }
+    });
   }
 
   function surHash() {
-    var nom = nomDepuisHash();
-    if (racine.location.hash !== "#" + nom) {
+    var h = lireHash();
+    if (h.brut !== h.nom) {
       // hash inconnu : on revient à l'accueil sans empiler l'historique
-      racine.history.replaceState(null, "", "#" + nom);
+      racine.history.replaceState(null, "", "#" + h.nom);
     }
-    afficher(nom);
+    afficher(h.nom, h.params);
   }
 
   var App = {
     ECRANS: ECRANS,
-    aller: function (nom) {
+    // aller("conversation", { sc: "sc-test" }) ouvre #conversation?sc=sc-test
+    aller: function (nom, params) {
       if (ECRANS.indexOf(nom) === -1) nom = "accueil";
-      if (racine.location.hash === "#" + nom) afficher(nom);
-      else racine.location.hash = "#" + nom;
-    }
+      var cible = "#" + nom;
+      var morceaux = [];
+      Object.keys(params || {}).forEach(function (k) {
+        morceaux.push(encodeURIComponent(k) + "=" + encodeURIComponent(params[k]));
+      });
+      if (morceaux.length) cible += "?" + morceaux.join("&");
+      if (racine.location.hash === cible) afficher(nom, params || {});
+      else racine.location.hash = cible;
+    },
+    surEcran: function (fn) { abonnes.push(fn); },
+    parametres: function () { return lireHash().params; }
   };
 
   racine.Parle = racine.Parle || {};
