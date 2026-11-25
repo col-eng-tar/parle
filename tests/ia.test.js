@@ -48,7 +48,7 @@ module.exports = function (test, assert) {
     });
     var corps = JSON.parse(r.options.body);
     assert.strictEqual(corps.model, "claude-haiku-5-5");
-    assert.strictEqual(corps.max_tokens, 400);
+    assert.strictEqual(corps.max_tokens, 1500); // 1500 : la réflexion adaptative compte dans max_tokens
   });
 
   test("ia : le premier message est toujours user", function () {
@@ -147,12 +147,34 @@ module.exports = function (test, assert) {
     e = await rejet(IA.appeler(params(), function () { throw new Error("boum"); }));
     assert.strictEqual(e.code, "reseau");
     e = await rejet(IA.appeler(params(), faux(200, { content: [] })));
-    assert.strictEqual(e.code, "reseau");
+    assert.strictEqual(e.code, "reponse-incomplete");
   });
 
   test("ia : appeler, délai dépassé", async function () {
     var e = await rejet(IA.appeler(params({ delaiMs: 30 }), function () { return new Promise(function () {}); }));
     assert.strictEqual(e.code, "reseau");
+  });
+
+  test("ia : thinking seul + max_tokens, JSON tronqué, thinking + JSON valide", async function () {
+    var e = await rejet(IA.appeler(params(), faux(200, { content: [{ type: "thinking", thinking: "" }], stop_reason: "max_tokens" })));
+    assert.strictEqual(e.code, "reponse-incomplete");
+    assert.ok(/pas pu terminer/.test(e.message) && !/connexion/.test(e.message));
+    e = await rejet(IA.appeler(params(), faux(200, { content: [{ type: "text", text: "{\"reponse\":\"Hello there, nice to meet you! What is your na" }], stop_reason: "max_tokens" })));
+    assert.strictEqual(e.code, "reponse-incomplete");
+    e = await rejet(IA.appeler(params(), faux(200, { content: [{ type: "text", text: "{\"reponse\":\"Hi" }], stop_reason: "end_turn" })));
+    assert.strictEqual(e.code, "reponse-incomplete");
+    e = await rejet(IA.appeler(params(), faux(200, { content: [{ type: "text", text: "Plain text but cut" }], stop_reason: "max_tokens" })));
+    assert.strictEqual(e.code, "reponse-incomplete");
+    var r = await IA.appeler(params(), faux(200, { content: [{ type: "thinking", thinking: "" }, { type: "text", text: "{\"reponse\":\"Hello!\",\"corrections\":[],\"fini\":false}" }], stop_reason: "end_turn" }));
+    assert.strictEqual(r.reponse, "Hello!");
+    r = await IA.appeler(params(), faux(200, ok("Just plain text, no JSON.")));
+    assert.strictEqual(r.reponse, "Just plain text, no JSON.");
+  });
+
+  test("ia : max_tokens vaut 1500 et ni thinking ni effort ne sont envoyés", function () {
+    var corps = JSON.parse(IA.construireRequete(params()).options.body);
+    assert.strictEqual(corps.max_tokens, 1500);
+    assert.ok(!("thinking" in corps) && !("output_config" in corps));
   });
 
   test("ia : fusion des corrections sans doublon", function () {

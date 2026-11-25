@@ -5,6 +5,10 @@
   var MODELE_DEFAUT = "claude-haiku-5-5";
   var MAX_MESSAGES = 20;
   var DELAI_MS = 20000;
+  // Volontairement 1500 et non 400 (écart au rd) : la réflexion adaptative de certains modèles (dont
+  // claude-haiku-5-5) est comptée dans max_tokens et pouvait couper la réponse. On n'envoie ni `thinking`
+  // ni `output_config.effort` : le champ « Modèle » est libre et d'autres modèles refusent ces paramètres.
+  var MAX_TOKENS = 1500;
   var OUVERTURE = "(The learner opens the app and is ready to talk.)";
 
   var NIVEAUX = {
@@ -18,6 +22,7 @@
     "trop-de-demandes": "Trop de demandes ou crédit épuisé. Passage en mode hors-ligne.",
     "credit": "Crédit API épuisé. Passage en mode hors-ligne.",
     "reseau": "Pas de connexion à l'IA. Passage en mode hors-ligne.",
+    "reponse-incomplete": "L'IA n'a pas pu terminer sa réponse. Je continue en hors-ligne.",
     "requete": "L'IA a refusé la requête (vérifie le modèle dans les réglages). Passage en mode hors-ligne."
   };
 
@@ -66,7 +71,7 @@
         },
         body: JSON.stringify({
           model: p.modele || MODELE_DEFAUT,
-          max_tokens: 400,
+          max_tokens: MAX_TOKENS,
           system: construireSysteme(p.scenario, p.niveau),
           messages: construireMessages(p.historique)
         })
@@ -80,7 +85,8 @@
       .map(function (b) { return b.text; }).join("");
   }
 
-  function lireReponse(json) {
+  // Renvoie { r: { reponse, corrections, fini }, jsonValide }.
+  function analyser(json) {
     var texte = texteDe(json);
     var debut = texte.indexOf("{");
     var fin = texte.lastIndexOf("}");
@@ -94,12 +100,17 @@
           }).map(function (c) {
             return { original: c.original, corrige: c.corrige, explication: typeof c.explication === "string" ? c.explication : "" };
           });
-          return { reponse: o.reponse, corrections: corrections, fini: o.fini === true };
+          return { r: { reponse: o.reponse, corrections: corrections, fini: o.fini === true }, jsonValide: true };
         }
       } catch (e) { /* pas du JSON : on retombe sur le texte brut */ }
     }
-    return { reponse: texte, corrections: [], fini: false };
+    return { r: { reponse: texte, corrections: [], fini: false }, jsonValide: false };
   }
+
+  function lireReponse(json) { return analyser(json).r; }
+
+  // Un texte qui ressemble à du JSON (cassé ou tronqué) ne doit jamais être affiché ni lu à voix haute.
+  function ressembleAJson(texte) { return /^\s*[{\[]/.test(texte) || /"reponse"/.test(texte); }
 
   // Corrections du correcteur hors-ligne d'abord, puis celles de l'IA, sans doublon (même `corrige` en minuscules).
   function fusionnerCorrections(horsLigne, ia) {
@@ -135,8 +146,12 @@
     var appel = Promise.resolve().then(function () { return fetchFn(req.url, options); }).then(function (rep) {
       if (rep.ok) {
         return rep.json().then(function (json) {
-          var r = lireReponse(json);
-          if (!r.reponse.trim()) throw erreur("reseau");
+          var a = analyser(json);
+          var r = a.r;
+          if (!r.reponse.trim()) throw erreur("reponse-incomplete");
+          if (!a.jsonValide && ((json && json.stop_reason === "max_tokens") || ressembleAJson(r.reponse))) {
+            throw erreur("reponse-incomplete");
+          }
           return r;
         }, function () { throw erreur("reseau"); });
       }
@@ -160,6 +175,7 @@
     URL: URL_API,
     MODELE_DEFAUT: MODELE_DEFAUT,
     MAX_MESSAGES: MAX_MESSAGES,
+    MAX_TOKENS: MAX_TOKENS,
     DELAI_MS: DELAI_MS,
     construireRequete: construireRequete,
     lireReponse: lireReponse,
