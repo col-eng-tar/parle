@@ -78,3 +78,32 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   color: var(--texte); background: var(--surface);
   border: 1px solid var(--bord); border-radius: 12px;
 }
+.vide { color: var(--discret); text-align: center; padding: 1.5rem 0; }
+#liste-scenarios { display: grid; gap: .75rem; }
+.carte {
+  display: flex; align-items: center; gap: .75rem; text-align: left;
+  min-height: 72px; padding: .75rem 1rem; width: 100%;
+}
+.carte-icone { font-size: 2rem; }
+.carte-corps { flex: 1; display: grid; gap: .1rem; }
+.carte-desc { color: var(--discret); font-size: .9rem; }
+.badge {
+  font-size: .75rem; padding: .15rem .5rem; border-radius: 999px;
+  border: 1px solid var(--accent); color: var(--accent); white-space: nowrap;
+}
+.fil { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.bulle {
+  max-width: 85%; padding: .6rem .9rem; border-radius: 16px;
+  display: flex; align-items: center; gap: .5rem; overflow-wrap: anywhere;
+}
+.bulle-tuteur { justify-self: start; background: var(--surface); border: 1px solid var(--bord); }
+.bulle-eleve { justify-self: end; background: var(--accent); color: #fff; }
+.bulle-ecouter { min-height: 36px; min-width: 36px; padding: 0; border-radius: 50%; }
+.conv-aide { display: grid; gap: .5rem; margin-bottom: 1rem; }
+.aide-texte { margin: 0; padding: .6rem .9rem; background: var(--surface); border: 1px dashed var(--bord); border-radius: 12px; }
+.aide-texte[hidden], .conv-aide[hidden], .conv-saisie[hidden], .conv-fin[hidden] { display: none; }
+.conv-fin { display: grid; }
+.bouton-bilan { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.saisie button:disabled, .saisie-texte input:disabled { opacity: .5; cursor: not-allowed; }
+.bilan-stats { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.bilan-titre { font-weight: 600; }

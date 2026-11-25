@@ -22,7 +22,12 @@ function repondre(res, code, texte) {
   res.end(texte);
 }
 
-function creerServeur() {
+var FIXTURES = path.resolve(__dirname, "..", "tests", "fixtures");
+
+// options.fixtures : true pour servir /__fixtures/<fichier> depuis tests/fixtures/
+// (par défaut : seulement si FIXTURES=1 dans l'environnement). Jamais en ligne : Pages ne publie que app/.
+function creerServeur(options) {
+  var avecFixtures = options && typeof options.fixtures === "boolean" ? options.fixtures : process.env.FIXTURES === "1";
   return http.createServer(function (req, res) {
     var chemin;
     try {
@@ -35,8 +40,15 @@ function creerServeur() {
     if (chemin.split(/[\\/]/).indexOf("..") !== -1) return repondre(res, 403, "Interdit");
     if (chemin === "/" || chemin === "") chemin = "/index.html";
 
-    var fichier = path.resolve(RACINE, "." + chemin);
-    if (fichier !== RACINE && fichier.indexOf(RACINE + path.sep) !== 0) {
+    var base = RACINE;
+    if (chemin.indexOf("/__fixtures/") === 0) {
+      if (!avecFixtures) return repondre(res, 404, "Introuvable");
+      base = FIXTURES;
+      chemin = chemin.slice("/__fixtures".length);
+    }
+
+    var fichier = path.resolve(base, "." + chemin);
+    if (fichier !== base && fichier.indexOf(base + path.sep) !== 0) {
       return repondre(res, 403, "Interdit");
     }
     fs.stat(fichier, function (err, st) {
@@ -53,6 +65,6 @@ module.exports = { creerServeur: creerServeur, RACINE: RACINE };
 if (require.main === module) {
   var port = parseInt(process.env.PORT, 10) || 8080;
   creerServeur().listen(port, function () {
-    console.log("Parle sur http://localhost:" + port);
+    console.log("Parle sur http://localhost:" + port + (process.env.FIXTURES === "1" ? " (fixtures de test actives)" : ""));
   });
 }
