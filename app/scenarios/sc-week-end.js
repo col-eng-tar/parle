@@ -46,9 +46,27 @@
           aide: "Donne ton avis au passé : « It was great, I really enjoyed it. »",
           modele: "It was great, I really enjoyed it.",
           attentes: [
-            { motsCles: ["enjoyed", "loved", "liked", "it was", "was great", "amazing", "fun", "boring", "tiring", "relaxing", "awesome", "wonderful"], reaction: "I'm glad to hear that.", suite: "e4" }
+            { motsCles: ["enjoyed", "loved", "liked", "it was", "was great", "amazing", "fun", "boring", "tiring", "relaxing", "awesome", "wonderful"], reaction: "I'm glad to hear that.", suite: "e3b" }
           ],
           sinon: "Sorry, what did you think? Try: It was ..."
+        },
+        e3b: {
+          tuteur: "What was the best part of the weekend?",
+          aide: "Décris le meilleur moment au passé : « The best part was when we ate together. »",
+          modele: "The best part was when we ate together.",
+          attentes: [
+            { motsCles: ["the best part was", "best part", "the best moment", "i liked", "i loved", "i enjoyed", "when we", "when i"], reaction: "That sounds like a lovely moment.", suite: "e3c" }
+          ],
+          sinon: "Sorry, what was the best part? Try: The best part was ..."
+        },
+        e3c: {
+          tuteur: "And what did you eat? Did you try anything new?",
+          aide: "Dis ce que tu as mangé : « We ate pizza and I tried a new dessert. »",
+          modele: "We ate pizza and I tried a new dessert.",
+          attentes: [
+            { motsCles: ["we ate", "i ate", "i had", "we had", "i tried", "we tried", "i cooked", "we cooked", "nothing new"], reaction: "Mmm, that sounds delicious!", suite: "e4" }
+          ],
+          sinon: "Sorry, what did you eat? Try: We ate ..."
         },
         e4: {
           tuteur: "Now, what are your plans for next weekend?",
