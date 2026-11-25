@@ -1,7 +1,7 @@
-// Navigation entre les 4 écrans (par le hash, ex. #conversation?sc=sc-test) et enregistrement du service worker.
+// Navigation entre les 5 écrans (par le hash, ex. #conversation?sc=sc-test) et enregistrement du service worker.
 // Les autres modules s'abonnent avec Parle.App.surEcran(fn) : fn(nom, parametres) à chaque affichage.
 (function (racine) {
-  var ECRANS = ["accueil", "conversation", "bilan", "reglages"];
+  var ECRANS = ["accueil", "conversation", "bilan", "reglages", "historique"];
   var actuel = "accueil";
   var abonnes = [];
 
