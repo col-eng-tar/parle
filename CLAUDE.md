@@ -10,6 +10,7 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
   - `scenarios/` : les **données**. `index.js` = liste ordonnée des ids ; `sc-<nom>.js` = un scénario de conversation.
 - `tests/` : `run.js` lance tous les fichiers `tests/*.test.js` ; `fixtures/` = données de test (jamais chargées dans l'app).
 - `outils/` : scripts Node (serveur local, génération des icônes).
+- `.github/workflows/publier.yml` : lance les tests puis publie `app/` sur GitHub Pages à chaque push sur `main`.
 - `docs/` : formats et guides (`FORMAT-SCENARIO.md`, `INSTALLER-SUR-TELEPHONE.md`).
 - `tickets/` : un dossier par ticket (`rd.md`, `eval.md`), `BOARD.md` = tableau ; `_modele-scenario/` = modèle de ticket pour un nouveau scénario.
 
@@ -25,7 +26,7 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
 ## Commandes
 - Tests : `node tests/run.js` (code de sortie 0 seulement si tout passe).
 - Lancer l'app sur le PC : `node outils/serveur.js`, puis ouvrir http://localhost:8080 dans Chrome (le micro marche sur localhost).
-- Sur le téléphone : voir `docs/INSTALLER-SUR-TELEPHONE.md` (une fois ce guide écrit).
+- Sur le téléphone : voir `docs/INSTALLER-SUR-TELEPHONE.md` (publication automatique sur GitHub Pages).
 
 ## Zones
 - `moteur` : tout sauf `app/scenarios/` (`app/js/`, `app/css/`, `app/index.html`, `app/sw.js`, `app/manifest.webmanifest`, `app/icones/`, `tests/`, `outils/`, `docs/`, `.github/`). **Un seul ticket moteur à la fois.**
