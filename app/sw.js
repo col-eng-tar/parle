@@ -1,4 +1,6 @@
 // Service worker : coquille en cache, réseau d'abord pour la même origine.
+// Réseau d'abord : en ligne, l'app reçoit toujours les derniers fichiers ; si un jour on passe en cache
+// d'abord, il faudra versionner NOM_CACHE.
 var NOM_CACHE = "parle-v1";
 
 var COQUILLE = [
