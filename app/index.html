@@ -15,7 +15,16 @@
     <section id="ecran-accueil" class="ecran">
       <h1>Parle</h1>
       <p class="sous-titre">Ton coach d'anglais oral</p>
+      <div id="accueil-serie" class="serie" role="status">
+        <strong id="serie-titre"></strong>
+        <span id="serie-totaux"></span>
+      </div>
+      <div id="accueil-erreurs" class="erreurs-frequentes" hidden>
+        <h3>Tes erreurs fréquentes</h3>
+        <ul id="erreurs-liste"></ul>
+      </div>
       <div id="liste-scenarios"></div>
+      <button type="button" class="lien-historique" data-aller="historique">Historique</button>
     </section>
 
     <section id="ecran-conversation" class="ecran" hidden>
@@ -30,6 +39,12 @@
       <div id="bilan-contenu"></div>
     </section>
 
+    <section id="ecran-historique" class="ecran" hidden>
+      <button type="button" class="retour" data-aller="accueil">← Retour</button>
+      <h2>Historique</h2>
+      <div id="historique-contenu"></div>
+    </section>
+
     <section id="ecran-reglages" class="ecran" hidden>
       <h2>Réglages</h2>
       <div class="bloc">
@@ -39,6 +54,16 @@
         <button type="button" id="reglage-ecouter">🔊 Écouter le tuteur</button>
         <div id="reglage-saisie"></div>
         <p id="reglage-compris" role="status"></p>
+      </div>
+      <div class="bloc" id="reglage-progression">
+        <h3>Ma progression</h3>
+        <button type="button" id="effacer-progression">Effacer ma progression</button>
+        <div id="effacer-confirmation" class="confirmation" hidden>
+          <p>Supprimer toutes tes séances, ta série et tes statistiques ? C'est définitif.</p>
+          <button type="button" id="effacer-oui" class="danger">Oui, tout effacer</button>
+          <button type="button" id="effacer-non">Annuler</button>
+        </div>
+        <p id="effacer-resultat" role="status"></p>
       </div>
     </section>
   </main>
@@ -53,6 +78,7 @@
   <script src="js/coeur/regles.js"></script>
   <script src="js/coeur/correcteur.js"></script>
   <script src="js/coeur/prononciation.js"></script>
+  <script src="js/coeur/progression.js"></script>
   <script src="js/coeur/validation-scenario.js"></script>
   <script src="js/ui/app.js"></script>
   <script src="js/ui/voix.js"></script>
@@ -60,6 +86,7 @@
   <script src="js/ui/reglages.js"></script>
   <script src="js/ui/chargeur-scenarios.js"></script>
   <script src="js/ui/accueil.js"></script>
+  <script src="js/ui/suivi.js"></script>
   <script src="js/ui/conversation.js"></script>
 </body>
 </html>

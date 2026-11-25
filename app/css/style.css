@@ -132,3 +132,33 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .repeter-mot { color: #4ade80; }
   .repeter-mot.mal { color: #f87171; }
 }
+
+/* Progression : bannière d'accueil, erreurs fréquentes, bilan, historique */
+.serie {
+  display: grid; gap: .1rem; margin: 0 0 1rem; padding: .75rem 1rem;
+  background: var(--surface); border: 1px solid var(--accent); border-radius: 12px;
+}
+.serie strong { font-size: 1.15rem; }
+.serie span { color: var(--discret); font-size: .9rem; }
+.erreurs-frequentes { margin: 0 0 1rem; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; }
+.erreurs-frequentes[hidden], .confirmation[hidden] { display: none; }
+.erreurs-frequentes h3 { margin: .25rem 0; font-size: 1rem; }
+.erreurs-frequentes ul { margin: 0; padding-left: 1.2rem; }
+.erreurs-frequentes del { opacity: .75; }
+.erreur-fois { color: var(--discret); font-size: .85rem; }
+.lien-historique { margin-top: 1rem; width: 100%; }
+.bilan-ok { color: #15803d; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .bilan-ok { color: #4ade80; } }
+.pastilles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pastille { min-height: 40px; border-radius: 999px; padding: 0 .9rem; border-color: #dc2626; }
+.bilan-conversation { margin: 1rem 0; padding: .5rem 1rem; background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; }
+.bilan-conversation summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.bilan-ligne { margin: .25rem 0; overflow-wrap: anywhere; }
+.bilan-eleve { color: var(--accent); }
+.bilan-actions { display: grid; gap: .5rem; margin-top: 1rem; }
+.historique-liste { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.historique-ligne { display: grid; padding: .6rem .9rem; background: var(--surface); border: 1px solid var(--bord); border-radius: 12px; }
+.historique-detail { color: var(--discret); font-size: .85rem; }
+.confirmation { display: grid; gap: .5rem; padding: .75rem 1rem; border: 1px solid #dc2626; border-radius: 12px; }
+.confirmation p { margin: 0; }
+button.danger { background: #dc2626; border-color: #dc2626; color: #fff; }

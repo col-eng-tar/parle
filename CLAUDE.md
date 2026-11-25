@@ -5,7 +5,7 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
 ## Carte du projet
 - `app/` : tout ce qui est publié (c'est la racine du site).
   - `index.html`, `manifest.webmanifest`, `sw.js` (service worker), `css/`, `icones/`.
-  - `js/coeur/` : la logique **pure** (dont `dialogue.js` = moteur de conversation, `validation-scenario.js` = validateur de scénarios), testable sous Node. Pas de DOM, pas de `fetch` direct (on le passe en paramètre), pas de `localStorage` direct (on passe un objet de stockage).
+  - `js/coeur/` : la logique **pure** (dont `dialogue.js` = moteur de conversation, `validation-scenario.js` = validateur de scénarios), `progression.js` = séances, série de jours et erreurs fréquentes (stockage et horloge passés en paramètres), testable sous Node. Pas de DOM, pas de `fetch` direct (on le passe en paramètre), pas de `localStorage` direct (on passe un objet de stockage).
     Correcteur hors-ligne : `regles.js` (règles, données pures) + `correcteur.js` (`Parle.Correcteur.corriger` / `corrigerPhrase`).
     Exercice « Répéter » : `prononciation.js` (`Parle.Prononciation.comparer(attendu, entendu)` → score, mots ok/pas ok, manquants).
   - `js/ui/` : tout ce qui touche au navigateur (écrans, micro, synthèse vocale, chargement des scénarios).
