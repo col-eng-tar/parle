@@ -55,7 +55,48 @@ module.exports = function (test, assert) {
   });
 
   test("correcteur : majuscule du début conservée", function () {
-    assert.strictEqual(Correcteur.corrigerPhrase("Explain me this", Regles).phraseCorrigee, "Explain to me this");
+    assert.strictEqual(Correcteur.corrigerPhrase("Explain me this", Regles).phraseCorrigee, "Explain this to me");
+  });
+
+  test("correcteur : phrases correctes courantes -> 0 correction (v2)", function () {
+    ["Does it depend on the weather?", "Does it depend on me?", "Will it depend on the price?",
+      "It doesn't depend on me", "Can it depend on the time?", "I want it to depend on you",
+      "I have 5 years of experience", "I have 5 years in this company", "I have three years left",
+      "I have 3 years left", "I have two years to finish my degree",
+      "Can you explain this to me?", "Explain it to me, please", "Can you explain to me how it works?",
+      "I took a photo", "I want to make a drawing", "Let's make a cake", "I make a picture of my cat"].forEach(function (p) {
+      assert.deepStrictEqual(Correcteur.corriger(p, Regles), [], p);
+    });
+  });
+
+  test("correcteur v2 : sorties attendues et règle déclenchée", function () {
+    [
+      ["It's depend", "It depends", "its-depend"],
+      ["it depend on you", "it depends on you", "its-depend"],
+      ["Do you think it depend on me?", "Do you think it depends on me?", "its-depend"],
+      ["Explain me this", "Explain this to me", "explain-me"],
+      ["Can you explain me this, please?", "Can you explain this to me, please?", "explain-me"],
+      ["Explain me it", "Explain it to me", "explain-me"],
+      ["Explain me how it works", "Explain to me how it works", "explain-me-groupe"],
+      ["Explain me this problem", "Explain to me this problem", "explain-me-groupe"],
+      ["I have 20 years", "I am 20", "age-have"],
+      ["I have 20 years old", "I am 20", "age-have"],
+      ["I have 20 years.", "I am 20.", "age-have"],
+      ["I have 20 years and I am agree", "I am 20 and I agree", "age-have"],
+      ["I want to make a photo", "I want to take a photo", "make-photo"],
+      ["She made some photos", "She took some photos", "make-photo"],
+      ["Let's make a selfie", "Let's take a selfie", "make-photo"],
+      ["I made a picture with my phone", "I took a picture with my phone", "make-photo"]
+    ].forEach(function (c) {
+      var r = Correcteur.corrigerPhrase(c[0], Regles);
+      assert.strictEqual(r.phraseCorrigee, c[1], c[0]);
+      assert.ok(r.corrections.some(function (x) { return x.regle === c[2]; }), c[0] + " : règle " + c[2]);
+    });
+  });
+
+  test("regles : explain-me-groupe juste après explain-me", function () {
+    var ids = Regles.map(function (r) { return r.id; });
+    assert.strictEqual(ids.indexOf("explain-me-groupe"), ids.indexOf("explain-me") + 1);
   });
 
   test("correcteur : didn't + passé garde le bon verbe", function () {

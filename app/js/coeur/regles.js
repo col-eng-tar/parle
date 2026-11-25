@@ -6,7 +6,8 @@
 (function (racine) {
   var NOMBRE = "(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty)";
   var Regles = [
-    { id: "age-have", motif: "\\bI have " + NOMBRE + " years(?: old)?\\b(?! of)", drapeaux: "gi",
+    // Limite connue : « I have 3 years and 2 months left » est encore corrigé (« years and » est vu comme un âge).
+    { id: "age-have", motif: "\\bI have " + NOMBRE + " years(?: old\\b|(?=\\s*(?:[.,;!?]|$|and\\b|but\\b)))", drapeaux: "gi",
       remplacement: "I am $1",
       explication: "En anglais, l'âge s'exprime avec « to be » (I am 20), pas avec « to have ».",
       exemples: { faux: "I have 20 years", juste: "I am 20 years old" } },
@@ -30,12 +31,24 @@
       remplacement: "advice",
       explication: "« Advice » est indénombrable : pas de « s ».",
       exemples: { faux: "Can you give me some advices?", juste: "Can you give me some advice?" } },
-    { id: "explain-me", motif: "\\bexplain me\\b", drapeaux: "gi",
-      remplacement: "explain to me",
-      explication: "Avec « explain », on dit « explain to someone ».",
+    // « explain me » : le correcteur ne sait pas où finit un groupe nominal. Avec un pronom court
+    // (this, it...) en fin de phrase, on donne la forme naturelle « explain this to me ». Sinon
+    // (explain-me-groupe, juste après), on produit « explain to me + groupe », correct quand le groupe est
+    // long ou est une question indirecte (« explain to me how it works », « explain to me the rules »).
+    // Cette règle doit rester AVANT explain-me-groupe : à égalité de position, la première gagne.
+    { id: "explain-me", motif: "\\b(explain) me (this|that|it|them|these|those|everything)(?=\\s*(?:[.,;!?]|$))", drapeaux: "gi",
+      remplacement: "$1 $2 to me",
+      explication: "Avec « explain », la personne s'introduit par « to » et vient après : « explain this to me ».",
       exemples: { faux: "Can you explain me this?", juste: "Can you explain this to me?" } },
-    { id: "make-photo", motif: "\\bmake (a|the|some) (photos?|pictures?)\\b", drapeaux: "gi",
-      remplacement: "take $1 $2",
+    { id: "explain-me-groupe", motif: "\\b(explain) me\\b", drapeaux: "gi",
+      remplacement: "$1 to me",
+      explication: "Avec « explain », la personne s'introduit par « to » : « explain to me how… ».",
+      exemples: { faux: "Can you explain me how it works?", juste: "Can you explain to me how it works?" } },
+    // « picture(s) » n'est corrigé qu'avec « with my phone/camera… » : sans ce contexte, « make a picture »
+    // peut vouloir dire dessiner ou peindre, on ne corrige donc pas.
+    { id: "make-photo", motif: "\\b(make|makes|made|making) ((?:a few|lots of|an|a|the|some|my|your|our|two|three|many) )?(photos?|selfies?|pictures? with (?:my|your|his|her|our|their|a|the) (?:phone|camera|smartphone|mobile))\\b", drapeaux: "gi",
+      remplacement: "$1 $2$3",
+      correspondances: { "1": { make: "take", makes: "takes", made: "took", making: "taking" } },
       explication: "On prend une photo : « take a photo », pas « make ».",
       exemples: { faux: "I want to make a photo", juste: "I want to take a photo" } },
     { id: "people-is", motif: "\\bpeople is\\b", drapeaux: "gi",
@@ -50,7 +63,7 @@
       remplacement: "most of",
       explication: "On dit « most of » (la plupart de), sans « the ».",
       exemples: { faux: "The most of my friends live here", juste: "Most of my friends live here" } },
-    { id: "its-depend", motif: "\\b(?:it['’]s|it) depend\\b", drapeaux: "gi",
+    { id: "its-depend", motif: "(?<!\\b(?:does|do|did|will|would|can|could|should|may|might|must|to|let|make|makes|made|doesn['’]t|don['’]t|didn['’]t|won['’]t|wouldn['’]t|can['’]t|cannot|couldn['’]t|shouldn['’]t|mustn['’]t) )\\b(?:it['’]s|it) depend\\b", drapeaux: "gi",
       remplacement: "it depends",
       explication: "Il faut dire « it depends » (avec un « s » à la 3e personne).",
       exemples: { faux: "It's depend", juste: "It depends" } },
