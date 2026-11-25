@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Parle</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/icone-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main>
+    <section id="ecran-accueil" class="ecran">
+      <h1>Parle</h1>
+      <p class="sous-titre">Ton coach d'anglais oral</p>
+      <div id="liste-scenarios"></div>
+    </section>
+
+    <section id="ecran-conversation" class="ecran" hidden>
+      <button type="button" class="retour" data-aller="accueil">← Retour</button>
+      <h2>Conversation</h2>
+    </section>
+
+    <section id="ecran-bilan" class="ecran" hidden>
+      <button type="button" class="retour" data-aller="accueil">← Retour</button>
+      <h2>Bilan</h2>
+    </section>
+
+    <section id="ecran-reglages" class="ecran" hidden>
+      <h2>Réglages</h2>
+    </section>
+  </main>
+
+  <nav class="barre">
+    <button type="button" data-aller="accueil">Accueil</button>
+    <button type="button" data-aller="reglages">Réglages</button>
+  </nav>
+
+  <script src="js/coeur/stockage.js"></script>
+  <script src="js/ui/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+// Service worker : coquille en cache, réseau d'abord pour la même origine.
+var NOM_CACHE = "parle-v1";
+
+var COQUILLE = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "css/style.css",
+  "js/coeur/stockage.js",
+  "js/ui/app.js",
+  "icones/icone-192.png",
+  "icones/icone-512.png",
+  "icones/icone-maskable-512.png"
+];
+
+self.addEventListener("install", function (event) {
+  event.waitUntil(
+    caches.open(NOM_CACHE).then(function (cache) { return cache.addAll(COQUILLE); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (event) {
+  event.waitUntil(
+    caches.keys().then(function (noms) {
+      return Promise.all(noms.filter(function (n) {
+        return n.indexOf("parle-") === 0 && n !== NOM_CACHE;
+      }).map(function (n) { return caches.delete(n); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener("fetch", function (event) {
+  var req = event.request;
+  if (req.method !== "GET") return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // autre origine : jamais de cache
+
+  event.respondWith(
+    fetch(req).then(function (rep) {
+      if (rep && rep.ok) {
+        var copie = rep.clone();
+        caches.open(NOM_CACHE).then(function (cache) { cache.put(req, copie); });
+      }
+      return rep;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || (req.mode === "navigate" ? caches.match("index.html") : undefined);
+      });
+    })
+  );
+});
