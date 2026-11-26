@@ -133,6 +133,51 @@ module.exports = function (test, assert) {
     assert.strictEqual(e[0].fois, 2);
   });
 
+  function avecStockage(brut) {
+    var m = monter();
+    m.backend.setItem("parle.seances", brut);
+    return m;
+  }
+  var VIDE = { seances: 0, mots: 0, minutes: 0 };
+
+  test("progression : [null] et valeur non-tableau sont ignorés", function () {
+    ["[null]", '"abc"'].forEach(function (brut) {
+      var m = avecStockage(brut);
+      assert.strictEqual(m.p.serie(), 0);
+      assert.deepStrictEqual(m.p.totaux(), VIDE);
+      assert.deepStrictEqual(m.p.seances(), []);
+      assert.deepStrictEqual(m.p.erreursFrequentes(), []);
+    });
+  });
+
+  test("progression : liste mélangée, seule la séance valide compte", function () {
+    var valide = { date: "2026-01-05T10:00:00.000Z", mots: 7, dureeSecondes: 120,
+      corrections: [null, "x", { regle: "r1", original: "a", corrige: "b" }] };
+    var m = avecStockage(JSON.stringify([null, "abc", 5, [], {}, { date: "x" }, { date: 12345 }, valide]));
+    assert.strictEqual(m.p.serie(), 1);
+    assert.deepStrictEqual(m.p.totaux(), { seances: 1, mots: 7, minutes: 2 });
+    assert.strictEqual(m.p.seances().length, 1);
+    var e = m.p.erreursFrequentes();
+    assert.strictEqual(e.length, 1);
+    assert.strictEqual(e[0].cle, "r1");
+    assert.strictEqual(e[0].fois, 1);
+  });
+
+  test("progression : corrections non-tableau -> aucune correction", function () {
+    var m = avecStockage(JSON.stringify([{ date: "2026-01-05T10:00:00.000Z", corrections: "x" }]));
+    assert.deepStrictEqual(m.p.erreursFrequentes(), []);
+    assert.strictEqual(m.p.totaux().seances, 1);
+  });
+
+  test("progression : les entrées invalides disparaissent à l'écriture", function () {
+    var m = avecStockage(JSON.stringify([null, { date: "2026-01-04T10:00:00.000Z" }]));
+    m.p.enregistrerSeance({ mots: 3 });
+    var l = JSON.parse(m.backend.getItem("parle.seances"));
+    assert.strictEqual(l.length, 2);
+    assert.ok(l.every(function (s) { return s && typeof s.date === "string"; }));
+    assert.strictEqual(m.p.serie(), 2);
+  });
+
   test("progression : totaux() et effacerTout()", function () {
     var m = monter();
     jour(m.h, 5);
