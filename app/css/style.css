@@ -162,3 +162,14 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .confirmation { display: grid; gap: .5rem; padding: .75rem 1rem; border: 1px solid #dc2626; border-radius: 12px; }
 .confirmation p { margin: 0; }
 button.danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+/* Tuteur IA */
+.bloc input[type="password"], .bloc input[type="text"], .bloc select { width: 100%; min-height: 44px; font: inherit; padding: .4rem .6rem; box-sizing: border-box; }
+.rangee { display: flex; flex-wrap: wrap; gap: .5rem; }
+.aide-ia { margin: 0; font-size: .85rem; opacity: .8; }
+.interrupteur { display: flex; align-items: center; gap: .5rem; }
+.badge-mode { display: inline-block; margin-left: .5rem; padding: .1rem .6rem; border-radius: 999px; font-size: .75rem; font-weight: 600; vertical-align: middle; background: var(--surface); border: 1px solid var(--bord); }
+.badge-mode.ia { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bulle-attente { opacity: .7; }
+.message-ia { margin: 0; padding: .5rem .8rem; border-radius: 12px; background: #fef2f2; border: 1px solid #f87171; color: #7f1d1d; font-size: .9rem; }
+@media (prefers-color-scheme: dark) { .message-ia { background: #450a0a; border-color: #b91c1c; color: #fecaca; } }

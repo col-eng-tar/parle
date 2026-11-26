@@ -10,6 +10,7 @@ Parle : un coach d'anglais oral inspiré de Loora. C'est une application web ins
     Exercice « Répéter » : `prononciation.js` (`Parle.Prononciation.comparer(attendu, entendu)` → score, mots ok/pas ok, manquants).
   - `js/ui/` : tout ce qui touche au navigateur (écrans, micro, synthèse vocale, chargement des scénarios).
   - `scenarios/` : les **données**. `index.js` = liste ordonnée des ids ; `sc-<nom>.js` = un scénario de conversation.
+- Mode IA : `app/js/coeur/ia.js` (`Parle.IA`, requête et lecture de la réponse, `fetch` en paramètre) ; réglages (clés `Stockage` : `cleApi`, `modeleIa`, `niveau`, `iaActive`) dans `app/js/ui/reglages.js`, conversation dans `app/js/ui/conversation.js`. La clé ne vit que dans le `localStorage` de l'appareil.
 - `tests/` : `run.js` lance tous les fichiers `tests/*.test.js` ; `fixtures/` = données de test (jamais chargées dans l'app, sauf `?debug=1&fixture=1` avec `FIXTURES=1 node outils/serveur.js`) ; `valider-scenario.js` = validateur en ligne de commande.
 - `outils/` : scripts Node (serveur local, génération des icônes).
 - `.github/workflows/publier.yml` : lance les tests puis publie `app/` sur GitHub Pages à chaque push sur `main`.

@@ -55,6 +55,28 @@
         <div id="reglage-saisie"></div>
         <p id="reglage-compris" role="status"></p>
       </div>
+      <div class="bloc" id="reglage-ia">
+        <h3>Tuteur IA (facultatif)</h3>
+        <p class="aide-ia">La clé se crée sur console.anthropic.com (payant à l'usage, quelques centimes par séance). Elle reste uniquement sur cet appareil et n'est envoyée qu'à Anthropic.</p>
+        <label for="ia-cle">Clé API Anthropic</label>
+        <input type="password" id="ia-cle" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <div class="rangee">
+          <button type="button" id="ia-enregistrer">Enregistrer</button>
+          <button type="button" id="ia-afficher">Afficher</button>
+          <button type="button" id="ia-supprimer" class="danger">Supprimer la clé</button>
+        </div>
+        <label for="ia-modele">Modèle</label>
+        <input type="text" id="ia-modele" autocomplete="off" autocapitalize="off" spellcheck="false" value="claude-haiku-5-5">
+        <label for="ia-niveau">Mon niveau</label>
+        <select id="ia-niveau">
+          <option value="debutant">Débutant</option>
+          <option value="intermediaire" selected>Intermédiaire</option>
+          <option value="avance">Avancé</option>
+        </select>
+        <label class="interrupteur"><input type="checkbox" id="ia-active" checked> Utiliser l'IA quand une clé est enregistrée</label>
+        <button type="button" id="ia-tester">Tester la clé</button>
+        <p id="ia-resultat" role="status"></p>
+      </div>
       <div class="bloc" id="reglage-progression">
         <h3>Ma progression</h3>
         <button type="button" id="effacer-progression">Effacer ma progression</button>
@@ -79,6 +101,7 @@
   <script src="js/coeur/correcteur.js"></script>
   <script src="js/coeur/prononciation.js"></script>
   <script src="js/coeur/progression.js"></script>
+  <script src="js/coeur/ia.js"></script>
   <script src="js/coeur/validation-scenario.js"></script>
   <script src="js/ui/app.js"></script>
   <script src="js/ui/voix.js"></script>

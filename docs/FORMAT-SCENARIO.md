@@ -50,7 +50,7 @@ Ce bloc est extrait par un test et doit toujours passer le validateur.
 | `description` | texte (français) | oui | Une phrase affichée sous le titre. |
 | `niveau` | `"debutant"`, `"intermediaire"` ou `"avance"` | oui | Badge de niveau. |
 | `icone` | texte (un emoji) | oui | Icône de la carte. |
-| `ia.role` | texte (anglais) | oui | Rôle du tuteur pour le futur mode IA. |
+| `ia.role` | texte (anglais) | oui | Rôle du tuteur pour le mode IA (`app/js/coeur/ia.js`). |
 | `ia.objectif` | texte (anglais) | oui | But de la conversation pour le mode IA. |
 | `ia.premiereReplique` | texte (anglais) | oui | Première phrase du tuteur en mode IA. |
 | `script.debut` | texte | oui | Nom de l'étape de départ. |
