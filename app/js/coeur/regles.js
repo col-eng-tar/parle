@@ -46,7 +46,9 @@
       exemples: { faux: "Can you explain me how it works?", juste: "Can you explain to me how it works?" } },
     // « picture(s) » n'est corrigé qu'avec « with my phone/camera… » : sans ce contexte, « make a picture »
     // peut vouloir dire dessiner ou peindre, on ne corrige donc pas.
-    { id: "make-photo", motif: "\\b(make|makes|made|making) ((?:a few|lots of|an|a|the|some|my|your|our|two|three|many) )?(photos?|selfies?|pictures? with (?:my|your|his|her|our|their|a|the) (?:phone|camera|smartphone|mobile))\\b", drapeaux: "gi",
+    // « photo album/book/collage… » est un nom composé (on fait bien un album photo) : on ne corrige pas.
+    // « Make a photo shoot » n'est pas corrigé non plus (on dirait « do a photo shoot », pas « take »).
+    { id: "make-photo", motif: "\\b(make|makes|made|making) ((?:a few|lots of|an|a|the|some|my|your|our|two|three|many) )?(photos?|selfies?|pictures? with (?:my|your|his|her|our|their|a|the) (?:phone|camera|smartphone|mobile))\\b(?![ -](?:albums?|books?|collages?|frames?|montages?|slideshows?|walls?|galler(?:y|ies)|exhibitions?|shoots?|booths?)\\b)", drapeaux: "gi",
       remplacement: "$1 $2$3",
       correspondances: { "1": { make: "take", makes: "takes", made: "took", making: "taking" } },
       explication: "On prend une photo : « take a photo », pas « make ».",

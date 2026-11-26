@@ -99,6 +99,27 @@ module.exports = function (test, assert) {
     assert.strictEqual(ids.indexOf("explain-me-groupe"), ids.indexOf("explain-me") + 1);
   });
 
+  test("make-photo : noms composés avec photo", function () {
+    [
+      "We made a photo album", "I want to make a photo book", "Let's make a photo collage",
+      "She makes photo collages", "I made a photo-book", "We are making a photo frame for grandma",
+      "Make a photo album"
+    ].forEach(function (p) {
+      var r = Correcteur.corrigerPhrase(p, Regles);
+      assert.strictEqual(r.corrections.length, 0, p);
+      assert.strictEqual(r.phraseCorrigee, p, p);
+    });
+    [
+      ["We made a photo album and I made a photo", "We made a photo album and I took a photo"],
+      ["I made a photo, album later", "I took a photo, album later"]
+    ].forEach(function (c) {
+      var r = Correcteur.corrigerPhrase(c[0], Regles);
+      assert.strictEqual(r.phraseCorrigee, c[1], c[0]);
+      assert.strictEqual(r.corrections.length, 1, c[0]);
+      assert.strictEqual(r.corrections[0].regle, "make-photo", c[0]);
+    });
+  });
+
   test("correcteur : didn't + passé garde le bon verbe", function () {
     assert.strictEqual(Correcteur.corrigerPhrase("I didn't saw him", Regles).phraseCorrigee, "I didn't see him");
   });
