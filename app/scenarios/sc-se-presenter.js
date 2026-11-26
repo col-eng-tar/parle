@@ -27,7 +27,7 @@
           aide: "Dis ton âge : « I'm twenty years old. »",
           modele: "I'm twenty years old.",
           attentes: [
-            { motsCles: ["years old", "year old", "my age is", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60"], reaction: "Oh, that's a good age!", suite: "e3" }
+            { motsCles: ["years old", "year old", "my age is", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "i'm 15", "i am 15", "15 years", "i'm 16", "i am 16", "16 years", "i'm 17", "i am 17", "17 years", "i'm 18", "i am 18", "18 years", "i'm 19", "i am 19", "19 years", "i'm 20", "i am 20", "20 years", "i'm 21", "i am 21", "21 years", "i'm 22", "i am 22", "22 years", "i'm 23", "i am 23", "23 years", "i'm 24", "i am 24", "24 years", "i'm 25", "i am 25", "25 years", "i'm 26", "i am 26", "26 years", "i'm 27", "i am 27", "27 years", "i'm 28", "i am 28", "28 years", "i'm 29", "i am 29", "29 years", "i'm 30", "i am 30", "30 years", "i'm 31", "i am 31", "31 years", "i'm 32", "i am 32", "32 years", "i'm 33", "i am 33", "33 years", "i'm 34", "i am 34", "34 years", "i'm 35", "i am 35", "35 years", "i'm 36", "i am 36", "36 years", "i'm 37", "i am 37", "37 years", "i'm 38", "i am 38", "38 years", "i'm 39", "i am 39", "39 years", "i'm 40", "i am 40", "40 years", "i'm 41", "i am 41", "41 years", "i'm 42", "i am 42", "42 years", "i'm 43", "i am 43", "43 years", "i'm 44", "i am 44", "44 years", "i'm 45", "i am 45", "45 years", "i'm 46", "i am 46", "46 years", "i'm 47", "i am 47", "47 years", "i'm 48", "i am 48", "48 years", "i'm 49", "i am 49", "49 years", "i'm 50", "i am 50", "50 years", "i'm 51", "i am 51", "51 years", "i'm 52", "i am 52", "52 years", "i'm 53", "i am 53", "53 years", "i'm 54", "i am 54", "54 years", "i'm 55", "i am 55", "55 years", "i'm 56", "i am 56", "56 years", "i'm 57", "i am 57", "57 years", "i'm 58", "i am 58", "58 years", "i'm 59", "i am 59", "59 years", "i'm 60", "i am 60", "60 years"], reaction: "Oh, that's a good age!", suite: "e3" }
           ],
           sinon: "Sorry, how old are you? Try: I'm ... years old."
         },
@@ -46,7 +46,7 @@
           modele: "I'm a student.",
           attentes: [
             { motsCles: ["student", "study", "studying", "university", "college", "school"], reaction: "Great, studying is exciting!", suite: "e5a" },
-            { motsCles: ["engineer", "technician", "employed", "i work", "i'm working", "i am working", "i have a job", "i've got a job"], reaction: "Interesting, work keeps you busy!", suite: "e5b" }
+            { motsCles: ["engineer", "technician", "employed", "i work", "i'm working", "i am working", "i have a job", "i've got a job", "teacher", "nurse", "doctor", "developer", "manager", "designer", "cashier", "waiter", "waitress", "chef", "cook", "driver", "mechanic", "electrician", "secretary", "accountant", "lawyer", "farmer", "i teach"], reaction: "Interesting, work keeps you busy!", suite: "e5b" }
           ],
           sinon: "Sorry, are you a student, or do you work?"
         },

@@ -19,7 +19,7 @@
           modele: "I went to the beach and I saw some friends.",
           attentes: [
             { motsCles: ["went", "visited", "saw", "met", "travelled", "traveled", "trip", "hiked", "drove", "hung out", "went out", "beach", "park", "cinema", "restaurant", "party", "concert"], reaction: "Oh nice, you got out of the house!", suite: "e2a" },
-            { motsCles: ["stayed", "watched", "played", "relaxed", "cooked", "slept", "rested", "at home", "had a nap", "had a rest", "had a lazy", "had a quiet", "spent time", "took it easy", "chilled"], reaction: "Sounds like a relaxing weekend!", suite: "e2b" }
+            { motsCles: ["stayed", "watched", "played", "relaxed", "cooked", "slept", "rested", "at home", "had a nap", "had a rest", "had a lazy", "had a quiet", "spent time", "took it easy", "chilled", "had lunch", "had dinner", "had breakfast", "had brunch", "had a barbecue", "had a meal"], reaction: "Sounds like a relaxing weekend!", suite: "e2b" }
           ],
           sinon: "Sorry, I didn't catch that. What did you do last weekend? Try: I went ..."
         },
@@ -55,7 +55,7 @@
           aide: "Décris le meilleur moment au passé : « The best part was when we ate together. »",
           modele: "The best part was when we ate together.",
           attentes: [
-            { motsCles: ["the best part was", "best part", "the best moment", "when we", "i loved the", "i enjoyed the", "my favourite part", "my favorite part", "the best thing", "the highlight"], reaction: "That sounds like a lovely moment.", suite: "e3c" }
+            { motsCles: ["the best part was", "best part", "the best moment", "when we", "i loved the", "i enjoyed the", "my favourite part", "my favorite part", "the best thing", "the highlight", "the food", "the meal", "the dinner", "the lunch", "the view", "the music"], reaction: "That sounds like a lovely moment.", suite: "e3c" }
           ],
           sinon: "Sorry, what was the best part? Try: The best part was ..."
         },
