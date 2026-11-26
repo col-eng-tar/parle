@@ -10,12 +10,19 @@
     return Math.round(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / JOUR_MS);
   }
 
+  function objet(x) { return x !== null && typeof x === "object" && !Array.isArray(x); }
+
+  // Seule définition de « séance valide » : objet avec une date ISO (chaîne) lisible.
+  function seanceValide(s) {
+    return objet(s) && typeof s.date === "string" && !isNaN(new Date(s.date).getTime());
+  }
+
   function creer(stockage, horloge) {
     horloge = horloge || function () { return new Date(); };
 
     function toutes() {
       var liste = stockage.lire(CLE, []);
-      return Array.isArray(liste) ? liste : [];
+      return Array.isArray(liste) ? liste.filter(seanceValide) : [];
     }
 
     return {
@@ -60,7 +67,8 @@
         this.seances().forEach(function (s) {
           var t = new Date(s.date).getTime();
           if (isNaN(t) || t < limite) return;
-          (s.corrections || []).forEach(function (c) {
+          (Array.isArray(s.corrections) ? s.corrections : []).forEach(function (c) {
+            if (!objet(c)) return;
             var cle = c.regle || String(c.corrige || "").toLowerCase();
             if (!cle) return;
             if (!groupes[cle]) {
