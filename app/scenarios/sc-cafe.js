@@ -18,7 +18,7 @@
           aide: "Commande une boisson : « I'd like a coffee, please. »",
           modele: "I'd like a coffee, please.",
           attentes: [
-            { motsCles: ["coffee", "tea", "latte", "cappuccino", "americano", "hot chocolate", "juice", "water", "i'd like", "i would like", "can i have", "flat white", "espresso", "mocha", "chai", "smoothie", "milkshake"], reaction: "Good choice!", suite: "e2" }
+            { motsCles: ["coffee", "tea", "latte", "cappuccino", "americano", "hot chocolate", "juice", "water", "flat white", "espresso", "mocha", "chai", "smoothie", "milkshake", "coke", "cola", "soda", "lemonade", "milk", "decaf", "a cup of", "a glass of", "a bottle of"], reaction: "Good choice!", suite: "e2" }
           ],
           sinon: "Sorry, what would you like to drink? Try: I'd like a coffee."
         },
@@ -46,8 +46,8 @@
           aide: "Dis ce que tu veux manger : « A muffin, please. » ou « No, thanks. »",
           modele: "A muffin, please.",
           attentes: [
-            { motsCles: ["muffin", "cake", "cookie", "croissant", "sandwich", "brownie", "scone", "yes please", "i'd like", "i would like", "i'll have", "can i have"], reaction: "Good idea, they're fresh today.", suite: "e5" },
-            { motsCles: ["no thanks", "no thank you", "nothing", "that's all", "that's it", "no"], reaction: "No problem.", suite: "e5" }
+            { motsCles: ["muffin", "cake", "cookie", "croissant", "sandwich", "brownie", "scone", "yes please", "i'd like a", "i'd like an", "i'd like some", "i would like a", "i would like an", "i would like some", "i'll have a", "i'll have an", "i'll have some", "can i have a", "can i have an", "can i have some", "could i have a", "could i have some", "donut", "doughnut", "bagel", "toast", "biscuit", "pastry", "salad", "soup", "pie"], reaction: "Good idea, they're fresh today.", suite: "e5" },
+            { motsCles: ["no thanks", "no thank you", "nothing", "that's all", "that's it", "no", "not hungry", "i'm full", "i'm fine", "i'm good", "i'm ok", "i'm okay", "nothing for me"], reaction: "No problem.", suite: "e5" }
           ],
           sinon: "Sorry, what would you like to eat? Try: A muffin, please. Or: No, thank you."
         },
@@ -56,8 +56,8 @@
           aide: "Dis ce que tu veux manger : « A cookie, please. » ou « No, thanks. »",
           modele: "A cookie, please.",
           attentes: [
-            { motsCles: ["muffin", "cake", "cookie", "croissant", "sandwich", "brownie", "scone", "yes please", "i'd like", "i would like", "i'll have", "can i have"], reaction: "Good idea, they're fresh today.", suite: "e5" },
-            { motsCles: ["no thanks", "no thank you", "nothing", "that's all", "that's it", "no"], reaction: "No problem.", suite: "e5" }
+            { motsCles: ["muffin", "cake", "cookie", "croissant", "sandwich", "brownie", "scone", "yes please", "i'd like a", "i'd like an", "i'd like some", "i would like a", "i would like an", "i would like some", "i'll have a", "i'll have an", "i'll have some", "can i have a", "can i have an", "can i have some", "could i have a", "could i have some", "donut", "doughnut", "bagel", "toast", "biscuit", "pastry", "salad", "soup", "pie"], reaction: "Good idea, they're fresh today.", suite: "e5" },
+            { motsCles: ["no thanks", "no thank you", "nothing", "that's all", "that's it", "no", "not hungry", "i'm full", "i'm fine", "i'm good", "i'm ok", "i'm okay", "nothing for me"], reaction: "No problem.", suite: "e5" }
           ],
           sinon: "Sorry, what would you like to eat? Try: A muffin, please. Or: No, thank you."
         },
@@ -75,7 +75,7 @@
           aide: "Réponds par oui ou non : « No, thank you. »",
           modele: "No, thank you.",
           attentes: [
-            { motsCles: ["yes please", "yes thank you", "yes thanks", "yes i would", "sure", "receipt please", "i'd like one", "i would like one", "no thanks", "no thank you", "no need", "i don't need", "i'm fine", "i'm good"], reaction: "Okay, here you are.", suite: "e7" }
+            { motsCles: ["yes please", "yes thank you", "yes thanks", "yes i would", "sure", "receipt please", "i'd like one", "i would like one", "no thanks", "no thank you", "no need", "i don't need", "i'm fine", "i'm good", "no receipt", "don't need", "don't want", "not needed", "i'd like a receipt", "i would like a receipt", "can i have a receipt", "can i have one"], reaction: "Okay, here you are.", suite: "e7" }
           ],
           sinon: "Sorry, do you want a receipt? Try: Yes, please. Or: No, thank you."
         },
