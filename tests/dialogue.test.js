@@ -106,4 +106,63 @@ module.exports = function (test, assert) {
     d.demarrer();
     assert.strictEqual(d.historique().length, 1);
   });
+
+  test("dialogue : normaliserNegations (forme longue, cannot en un mot)", function () {
+    var N = Dialogue.normaliserNegations;
+    assert.strictEqual(N("the internet doesn't work"), "the internet does not work");
+    assert.strictEqual(N("i can not connect"), "i cannot connect");
+    assert.strictEqual(N("i can't"), "i cannot");
+    assert.strictEqual(N("i don't know"), "i do not know");
+    assert.strictEqual(N(""), "");
+    assert.strictEqual(N("it won't start"), "it will not start");
+    assert.strictEqual(N("it isn't on"), "it is not on");
+    assert.strictEqual(N("they aren't here"), "they are not here");
+    assert.strictEqual(N("i haven't"), "i have not");
+  });
+
+  test("dialogue : normaliser reste inchangé (négations conservées)", function () {
+    assert.strictEqual(Dialogue.normaliser("I don't know"), "i don't know");
+    assert.strictEqual(Dialogue.normaliser("It doesn’t work"), "it doesn't work");
+  });
+
+  test("dialogue : correspond, négations longues et courtes équivalentes", function () {
+    function C(mc, phrase) { return Dialogue.correspond([{ motsCles: mc, reaction: "ok", suite: "x" }], phrase); }
+    var oui = [
+      [["doesn't work"], "The internet does not work"], [["does not work"], "It doesn't work"],
+      [["doesn't work"], "It doesn’t work"], [["isn't working"], "It is not working"],
+      [["is not working"], "It isn't working"], [["not working"], "It isn't working"],
+      [["aren't open"], "They are not open"], [["don't need"], "I do not need it"],
+      [["didn't"], "I did not"], [["haven't"], "I have not"], [["wasn't"], "It was not good"],
+      [["couldn't"], "I could not"], [["won't start"], "It will not start"],
+      [["can't connect"], "I cannot connect"], [["can't connect"], "I can not connect"],
+      [["cannot connect"], "I can't connect"], [["can not"], "Sorry, I can't"]
+    ];
+    oui.forEach(function (c) { assert.strictEqual(C(c[0], c[1]), 0, c[0] + " / " + c[1]); });
+    var non = [
+      [["i can"], "I can't"], [["i can"], "I cannot"], [["doesn't"], "Does it work?"],
+      [["not"], "Nothing works"], [["isn't"], "Is it on?"], [["don't"], "I do it every day"]
+    ];
+    non.forEach(function (c) { assert.strictEqual(C(c[0], c[1]), -1, c[0] + " / " + c[1]); });
+  });
+
+  test("dialogue : vrais scénarios, modèles reconnus et phrases avec négation longue", function () {
+    var ids = require(path.join(racine, "app", "scenarios", "index.js"));
+    function charge(id) { return require(path.join(racine, "app", "scenarios", id + ".js")); }
+    function joue(id, etape, phrase) {
+      var at = charge(id).script.etapes[etape].attentes;
+      var i = Dialogue.correspond(at, phrase);
+      return i < 0 ? "sinon" : at[i].suite;
+    }
+    ids.forEach(function (id) {
+      var etapes = charge(id).script.etapes;
+      Object.keys(etapes).forEach(function (k) {
+        var e = etapes[k];
+        if (!e.attentes || !e.attentes.length) return;
+        assert.ok(Dialogue.correspond(e.attentes, e.modele) >= 0, id + " " + k + " : modele non reconnu");
+      });
+    });
+    assert.strictEqual(joue("sc-support-technique", "e1", "The internet does not work"), "e2");
+    assert.strictEqual(joue("sc-cafe", "e6", "I do not need a receipt"), "e7");
+    assert.strictEqual(joue("sc-week-end", "e5", "Sorry, I cannot"), "e6");
+  });
 };
