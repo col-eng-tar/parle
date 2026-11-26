@@ -70,6 +70,8 @@ Ce bloc est extrait par un test et doit toujours passer le validateur.
 
 La réponse de l'élève et chaque mot-clé sont **normalisés** : minuscules, apostrophes typographiques (’) remplacées par `'`, ponctuation retirée (sauf `'`), espaces réduits. Un mot-clé correspond s'il apparaît en **mots entiers** dans la réponse : `"i am"` correspond à « I am Colin » mais pas à « Miami ». Les attentes sont testées dans l'ordre, la première qui correspond gagne.
 
+Les négations courtes et longues sont **équivalentes**, dans la réponse comme dans les mots-clés : « doesn't » = « does not », « isn't » = « is not », « won't » = « will not », « can't » = « cannot » = « can not »… Un seul des deux dans `motsCles` suffit. (Conséquence : un mot-clé qui finit par un auxiliaire, comme `i do`, correspond aussi à « I don't ».)
+
 Si l'élève se trompe 3 fois de suite sur la même étape, le moteur passe à la `suite` de la première attente en affichant le `modele`.
 
 ## Conseils

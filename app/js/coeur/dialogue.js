@@ -10,16 +10,41 @@
     return t.replace(/\s+/g, " ").trim();
   }
 
+  var NEGATIONS = {
+    "don't": "do not", "doesn't": "does not", "didn't": "did not",
+    "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not",
+    "haven't": "have not", "hasn't": "has not", "hadn't": "had not",
+    "couldn't": "could not", "shouldn't": "should not", "wouldn't": "would not",
+    "mustn't": "must not", "needn't": "need not", "mightn't": "might not",
+    "won't": "will not", "shan't": "shall not", "can't": "cannot"
+  };
+
+  // Forme canonique des négations (texte déjà passé par normaliser) : forme longue,
+  // sauf can't / cannot / can not qui deviennent le seul mot "cannot" (donc "i can"
+  // ne correspond pas à "I can't"). Conséquence acceptée : un mot-clé qui finit par un
+  // auxiliaire correspond aussi à sa négation ("i do" correspond à "I don't", "i will" à "I won't").
+  function normaliserNegations(texte) {
+    var mots = String(texte == null ? "" : texte).split(" ").filter(Boolean);
+    var sortie = [];
+    for (var i = 0; i < mots.length; i++) {
+      var m = mots[i];
+      if (m === "can" && mots[i + 1] === "not") { sortie.push("cannot"); i++; }
+      else if (Object.prototype.hasOwnProperty.call(NEGATIONS, m)) sortie.push(NEGATIONS[m]);
+      else sortie.push(m);
+    }
+    return sortie.join(" ");
+  }
+
   // Un mot-clé correspond s'il apparaît en mots entiers dans la réponse.
   function contient(reponseNormalisee, motCle) {
-    var mk = normaliser(motCle);
+    var mk = normaliserNegations(normaliser(motCle));
     if (!mk) return false;
     return (" " + reponseNormalisee + " ").indexOf(" " + mk + " ") !== -1;
   }
 
   // Renvoie l'indice de la première attente déclenchée, ou -1.
   function correspond(attentes, texte) {
-    var rep = normaliser(texte);
+    var rep = normaliserNegations(normaliser(texte));
     if (!Array.isArray(attentes)) return -1;
     for (var i = 0; i < attentes.length; i++) {
       var mots = attentes[i] && attentes[i].motsCles;
@@ -108,7 +133,7 @@
     };
   }
 
-  var Dialogue = { ECHECS_MAX: ECHECS_MAX, normaliser: normaliser, correspond: correspond, creer: creer };
+  var Dialogue = { ECHECS_MAX: ECHECS_MAX, normaliser: normaliser, normaliserNegations: normaliserNegations, correspond: correspond, creer: creer };
 
   if (typeof module !== "undefined" && module.exports) module.exports = Dialogue;
   else { racine.Parle = racine.Parle || {}; racine.Parle.Dialogue = Dialogue; }
